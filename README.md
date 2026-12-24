@@ -1,3 +1,7 @@
+# EmpregaAdamantina — site no ar
+
+Atualizado em 2026-12-24.
+
 # EmpregaAdamantina — versão pública
 
 Plataforma gratuita de empregos de Adamantina e região (Lucélia, Osvaldo Cruz,
