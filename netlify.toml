@@ -4,18 +4,18 @@
 
 [[redirects]]
   from = "/api/*"
-  to = "/.netlify/functions/api/:splat"
+  to = "/.netlify/functions/emprega-api/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/vaga/:id"
-  to = "/.netlify/functions/api/share?type=job&id=:id"
+  to = "/.netlify/functions/emprega-api/share?type=job&id=:id"
   status = 200
 
 [[redirects]]
   from = "/candidato/:id"
-  to = "/.netlify/functions/api/share?type=candidate&id=:id"
+  to = "/.netlify/functions/emprega-api/share?type=candidate&id=:id"
   status = 200
 
 [[redirects]]
