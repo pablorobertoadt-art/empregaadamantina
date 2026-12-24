@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empregos em Adamantina SP — Vagas de Emprego | EmpregaAdamantina</title>
+<meta name="description" content="Vagas de emprego em Adamantina SP e região (Lucélia, Osvaldo Cruz, Dracena e Tupã). Cadastre seu currículo grátis ou publique a vaga da sua empresa. Contato direto pelo WhatsApp, sem taxa.">
+<meta name="keywords" content="empregos Adamantina, vagas de emprego Adamantina SP, trabalho Adamantina, emprego Lucélia, vagas Osvaldo Cruz, empregos Dracena, vagas Tupã, currículo grátis">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://empregaadamantina.vercel.app/">
+<meta name="theme-color" content="#0b5d3b">
+<!-- Open Graph / compartilhamento -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EmpregaAdamantina">
+<meta property="og:title" content="Empregos em Adamantina SP — vagas e currículos grátis">
+<meta property="og:description" content="Procurando emprego em Adamantina e região? Cadastre grátis. Empresa contratando? Publique a vaga grátis. Contato direto pelo WhatsApp.">
+<meta property="og:url" content="https://empregaadamantina.vercel.app/">
+<meta property="og:image" content="https://empregaadamantina.vercel.app/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EmpregaAdamantina — Trabalho aqui, perto de casa. Adamantina e região, 100% grátis.">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Empregos em Adamantina SP — EmpregaAdamantina">
+<meta name="twitter:description" content="Vagas de emprego e currículos gratuitos em Adamantina, Lucélia, Osvaldo Cruz, Dracena e Tupã.">
+<meta name="twitter:image" content="https://empregaadamantina.vercel.app/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b5d3b'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f5b921' font-family='Arial' font-weight='bold'>E</text></svg>">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "EmpregaAdamantina",
+      "url": "https://empregaadamantina.vercel.app/",
+      "inLanguage": "pt-BR",
+      "description": "Vagas de emprego e currículos gratuitos em Adamantina SP e região."
+    },
+    {
+      "@type": "Organization",
+      "name": "EmpregaAdamantina",
+      "url": "https://empregaadamantina.vercel.app/",
+      "areaServed": [
+        {"@type": "City", "name": "Adamantina", "addressRegion": "SP"},
+        {"@type": "City", "name": "Lucélia", "addressRegion": "SP"},
+        {"@type": "City", "name": "Osvaldo Cruz", "addressRegion": "SP"},
+        {"@type": "City", "name": "Dracena", "addressRegion": "SP"},
+        {"@type": "City", "name": "Tupã", "addressRegion": "SP"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#vagas">Pular para as vagas</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">📍 ADAMANTINA E REGIÃO · 100% GRÁTIS</div>
+    <h1>Trabalho aqui,<br><span>perto de casa.</span></h1>
+    <p class="sub">Vagas de emprego em <strong>Adamantina SP</strong> e região — Lucélia, Osvaldo Cruz, Dracena e Tupã. Empresas publicam vagas, trabalhadores cadastram o currículo. Contato direto pelo WhatsApp, sem taxa e sem intermediário.</p>
+    <p class="stats" id="stats" hidden></p>
+    <div class="hero-actions">
+      <a class="btn btn-yellow" href="#cadastro">📝 Cadastrar meu currículo</a>
+      <a class="btn btn-outline" href="#empresa">🏢 Publicar vaga grátis</a>
+    </div>
+    <button class="btn btn-share-big" id="share-top" type="button">📲 Compartilhar com quem precisa de emprego</button>
+    <p class="share-hint">Conhece alguém procurando emprego? Manda pra ele. Quanto mais gente cadastrar, mais vaga aparece. 💪</p>
+    <p class="security-seal">🔒 <strong>Site seguro e criptografado (HTTPS).</strong> Seus dados ficam protegidos, nunca pedimos CPF ou senha, e você pode apagar seu cadastro quando quiser.</p>
+
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="vagas" aria-label="Buscar vagas e candidatos">
+    <div class="tabs" role="tablist" aria-label="Vagas ou candidatos">
+      <button class="tab active" id="tab-jobs" type="button" role="tab" aria-selected="true">💼 Vagas</button>
+      <button class="tab" id="tab-candidates" type="button" role="tab" aria-selected="false">🧑‍🤝‍🧑 Candidatos</button>
+    </div>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Buscar: vendedor, motorista, loja..." aria-label="Buscar">
+      <select id="filter-area" aria-label="Filtrar por área"></select>
+      <select id="filter-city" aria-label="Filtrar por cidade"></select>
+    </div>
+    <p class="results-count" id="results-count" aria-live="polite"></p>
+    <div id="list" class="cards" aria-live="polite"><p class="empty">Carregando vagas e candidatos...</p></div>
+  </section>
+
+  <section id="cadastro" class="panel">
+    <h2>📝 Quero trabalhar — cadastro grátis</h2>
+    <p>Sem senha, sem burocracia: preencheu, clicou, cadastrou. As empresas da região veem seu perfil e te chamam no WhatsApp.</p>
+    <p class="security-seal light">🔒 <strong>Cadastro seguro e criptografado.</strong> Só pedimos o necessário para o contato — nunca CPF, RG ou senha. Você apaga quando quiser com seu código. <a href="#privacidade">Privacidade e termos</a></p>
+    <form id="form-candidate">
+      <label>Seu nome* <input name="name" required maxlength="80" placeholder="Ex.: Maria Silva" autocomplete="name"></label>
+      <label>Área* <select name="area" required class="area-select"></select></label>
+      <label>Profissão / cargo <input name="profession" maxlength="80" placeholder="Ex.: Vendedora, motorista, auxiliar administrativo"></label>
+      <label>Experiência resumida <textarea name="experience" maxlength="600" rows="3" placeholder="Ex.: 3 anos em loja de roupas, atendimento ao cliente e caixa."></textarea></label>
+      <label>Cidade* <select name="city" required class="city-select"></select></label>
+      <label>WhatsApp (com DDD)* <input name="whatsapp" required inputmode="tel" placeholder="(18) 99999-9999" autocomplete="tel"><small class="hint">É para as empresas falarem com você. Ele fica visível no seu anúncio público; você remove o cadastro quando quiser com seu código.</small></label>
+      <label class="consent"><input type="checkbox" name="consent" required> Autorizo a exibição pública do meu nome, área, cidade, experiência e <strong>meu WhatsApp</strong>, para empresas entrarem em contato comigo. Sei que qualquer pessoa que abrir o site poderá ver meu WhatsApp. Posso remover quando quiser com meu código.</label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-green btn-block" type="submit">Cadastrar grátis</button>
+      <p class="form-msg" id="msg-candidate" role="status"></p>
+    </form>
+  </section>
+
+  <section id="empresa" class="panel">
+    <h2>🏢 Sou empresa — publicar vaga grátis</h2>
+    <p>Publique a vaga em menos de 1 minuto e receba candidatos de Adamantina e cidades vizinhas direto no seu WhatsApp.</p>
+    <p class="security-seal light">🔒 <strong>Publicação segura e criptografada.</strong> Só pedimos o necessário para os candidatos falarem com você — nunca CPF, RG ou senha. Você encerra a vaga quando quiser com seu código. <a href="#privacidade">Privacidade e termos</a></p>
+    <form id="form-job">
+      <label>Nome da empresa* <input name="company" required maxlength="80" placeholder="Ex.: Loja Central"></label>
+      <label>Cargo* <input name="title" required maxlength="80" placeholder="Ex.: Vendedor(a), entregador, auxiliar de produção"></label>
+      <label>Área* <select name="area" required class="area-select"></select></label>
+      <label>Cidade* <select name="city" required class="city-select"></select></label>
+      <label>Requisitos / descrição <textarea name="requirements" maxlength="600" rows="3" placeholder="Ex.: Experiência com vendas, disponibilidade aos sábados."></textarea></label>
+      <label>Salário (opcional) <input name="salary" maxlength="60" placeholder="Ex.: R$ 1.800 + comissão"></label>
+      <label>WhatsApp da empresa (com DDD)* <input name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="(18) 99999-9999"><small class="hint">É para os candidatos falarem com a empresa. Ele fica visível na vaga pública; você encerra a vaga quando quiser com seu código.</small></label>
+      <label class="consent"><input type="checkbox" name="consent" required> Autorizo a exibição pública da vaga e do <strong>WhatsApp da empresa</strong>, para candidatos entrarem em contato. Sei que qualquer pessoa que abrir o site poderá ver esse número. Posso remover quando quiser com meu código.</label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-green btn-block" type="submit">Publicar vaga grátis</button>
+      <p class="form-msg" id="msg-job" role="status"></p>
+    </form>
+  </section>
+
+  <section class="panel share-panel">
+    <h2>📲 Ajude a espalhar</h2>
+    <p><strong>Conhece alguém procurando emprego em Adamantina ou região?</strong> Manda esse link pra ele. E se conhece uma empresa contratando, manda também: <strong>quanto mais gente cadastrar, mais vaga aparece</strong> — e mais empresa entra.</p>
+    <button class="btn btn-share-big" id="share-bottom" type="button">📲 Compartilhar o EmpregaAdamantina</button>
+    <div class="share-alt">
+      <a class="btn btn-wa" id="share-wa" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <button class="btn btn-outline-dark" id="share-copy" type="button">Copiar link</button>
+    </div>
+  </section>
+
+  <section class="seo-text">
+    <h2>Empregos em Adamantina e região</h2>
+    <p>O EmpregaAdamantina reúne <strong>vagas de emprego em Adamantina SP</strong> e nas cidades vizinhas de <strong>Lucélia, Osvaldo Cruz, Dracena e Tupã</strong>. Quem procura trabalho cadastra o currículo gratuitamente; quem contrata publica a vaga sem custo. O contato entre empresa e candidato é direto, pelo WhatsApp.</p>
+    <p>Áreas com vagas e candidatos: comércio e vendas, administrativo, indústria e produção, transporte e entregas, saúde, educação, serviços, construção, agronegócio, alimentação e tecnologia.</p>
+    <nav class="city-links" aria-label="Vagas por cidade">
+      <a href="/vagas-adamantina">Vagas em Adamantina</a>
+      <a href="/vagas-lucelia">Vagas em Lucélia</a>
+      <a href="/vagas-osvaldo-cruz">Vagas em Osvaldo Cruz</a>
+      <a href="/vagas-dracena">Vagas em Dracena</a>
+      <a href="/vagas-tupa">Vagas em Tupã</a>
+    </nav>
+  </section>
+
+  <section class="panel" id="remover">
+    <h2>Remover meu anúncio · Denunciar anúncio falso</h2>
+    <p>Conseguiu emprego ou já contratou? Toque em <strong>“Remover”</strong> no card do seu anúncio e informe o código de gerenciamento que você recebeu no cadastro (ex.: EA-ABC123). Perdeu o código? Toque no botão <strong>💬 Ajuda</strong> aqui embaixo que a gente te orienta.</p>
+    <p>Viu vaga ou cadastro falso, golpe ou abuso? Toque em <strong>“🚩 Denunciar”</strong> no card do anúncio. Não precisa se identificar: o responsável recebe a denúncia e remove o que for falso. <strong>Nunca pague para conseguir emprego.</strong></p>
+  </section>
+
+  <details class="panel" id="admin">
+    <summary>Área do administrador (relatório de cadastros e denúncias)</summary>
+    <form id="form-admin">
+      <label>Senha do dono <input name="password" type="password" autocomplete="current-password"></label>
+      <button class="btn btn-green" type="submit">Entrar</button>
+      <p class="form-msg" id="msg-admin" role="status"></p>
+    </form>
+    <div id="admin-list"></div>
+  </details>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>EmpregaAdamantina</strong> — empregos gratuitos de Adamantina e região.</p>
+    <p>Desenvolvido por <strong>Pablo Roberto Santos da Silva</strong><span id="legal"></span></p>
+    <p>📷 Siga no Instagram: <a class="footer-link" href="https://instagram.com/pablo_rto" target="_blank" rel="noopener">@pablo_rto</a> — novidades e vagas da região por lá também.</p>
+    <p><a href="/sobre" class="footer-link">👋 Quem é Pablo? Conheça o criador</a></p>
+    <p><a href="#privacidade" class="footer-link">🔒 Privacidade e termos de uso (LGPD)</a></p>
+    <details id="privacidade">
+      <summary>Termos de uso e privacidade (resumo LGPD)</summary>
+      <p><strong>O que coletamos:</strong> só o necessário para o contato — nome ou empresa, área, cidade, descrição/experiência e WhatsApp. <strong>Nunca pedimos CPF, RG, senha de trabalhador/empresa nem dados bancários.</strong></p>
+      <p><strong>Finalidade e exposição:</strong> ao marcar a autorização no formulário, você concorda que essas informações, <strong>incluindo seu WhatsApp</strong>, fiquem visíveis publicamente no site para que empresas e trabalhadores entrem em contato. Qualquer pessoa com acesso ao site poderá ver o número; cadastre um número que você aceita divulgar.</p>
+      <p><strong>Responsável pelo site:</strong> Pablo Roberto Santos da Silva<span id="legal-terms"></span> · Instagram <a href="https://instagram.com/pablo_rto" target="_blank" rel="noopener">@pablo_rto</a>.</p>
+      <p><strong>Remoção (LGPD):</strong> você pode remover seu anúncio a qualquer momento com o código de gerenciamento recebido no cadastro; removido, os dados saem da plataforma. Perdeu o código ou quer exercer outro direito sobre seus dados? Fale com o responsável <span id="contact"></span>.</p>
+      <p><strong>Segurança:</strong> o site roda em HTTPS, os códigos de gerenciamento são guardados apenas como hash (não em texto puro) e o banco de dados só é acessado pelo servidor. Nenhum sistema é risco zero: desconfie de quem pedir dinheiro, código de verificação ou dados bancários em nome da plataforma — <strong>nunca pague para conseguir emprego</strong>.</p>
+      <p>Não cobramos nada de trabalhadores nem de empresas nesta fase. Não publique dados de terceiros sem autorização. Anúncios falsos ou abusivos podem ser removidos pelo administrador. A plataforma apenas aproxima as partes e não garante contratação, nem se responsabiliza pelas negociações entre empresa e candidato.</p>
+    </details>
+  </div>
+</footer>
+
+<div id="success-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="success-title">
+  <div class="modal-box">
+    <h2 id="success-title">✅ Cadastro feito!</h2>
+    <p id="success-text"></p>
+    <ol class="next-steps" id="success-steps"></ol>
+    <p class="code-box">Seu código de gerenciamento:<br><strong id="success-code"></strong><br><small>Guarde: é com ele que você remove seu anúncio depois.</small><br><button class="btn btn-outline-dark btn-small" id="success-copy-code" type="button">📋 Copiar código</button></p>
+    <button class="btn btn-share-big" id="success-share" type="button">📲 Compartilhar agora</button>
+    <p class="share-hint" id="success-hint"></p>
+    <button class="btn btn-outline-dark btn-block" id="success-close" type="button">Fechar</button>
+  </div>
+</div>
+
+<script src="/app.js" defer></script>
+<script src="/help.js" defer></script>
+</body>
+</html>

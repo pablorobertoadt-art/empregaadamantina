@@ -1,0 +1,1 @@
+{"description":"EmpregaAdamantina — empregos gratuitos de Adamantina e região","engines":{"node":">=18"},"name":"empregaadamantina-publico","private":true,"scripts":{"dev":"node server.js","start":"node server.js","test":"node test/smoke.js"},"version":"1.0.0"}
