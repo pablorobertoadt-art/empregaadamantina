@@ -12,7 +12,7 @@ function esc(s) {
 }
 
 module.exports = async (req, res) => {
-  const host = req.headers['x-forwarded-host'] || req.headers.host || 'empregaadamantina.vercel.app';
+  const host = req.headers['x-forwarded-host'] || req.headers.host || 'empregaadamantina.netlify.app';
   const proto = req.headers['x-forwarded-proto'] || 'https';
   const base = `${proto}://${host}`;
   const url = new URL(req.url, base);

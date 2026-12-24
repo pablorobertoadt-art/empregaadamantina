@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://empregaadamantina.vercel.app/sitemap.xml
+Sitemap: https://empregaadamantina.netlify.app/sitemap.xml
