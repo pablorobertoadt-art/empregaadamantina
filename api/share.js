@@ -5,7 +5,7 @@ const db = require('./_db');
 // específico da vaga/candidato — assim, ao colar o link no Facebook ou
 // WhatsApp, aparece o card grande com foto, título e descrição daquela
 // vaga — e redireciona a pessoa para a página principal.
-// A imagem é a mesma og.png da marca (1200x630); título/descrição mudam.
+// A imagem é a mesma og.jpeg da marca (1200x630); título/descrição mudam.
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -52,7 +52,7 @@ module.exports = async (req, res) => {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(pageUrl)}">
-<meta property="og:image" content="${base}/og.png">
+<meta property="og:image" content="${base}/og.jpeg">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -60,7 +60,7 @@ module.exports = async (req, res) => {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${base}/og.png">
+<meta name="twitter:image" content="${base}/og.jpeg">
 <meta http-equiv="refresh" content="0;url=/">
 </head><body>
 <p>${esc(title)}</p>
