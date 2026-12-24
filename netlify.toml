@@ -1,0 +1,69 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/vaga/:id"
+  to = "/.netlify/functions/api/share?type=job&id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/candidato/:id"
+  to = "/.netlify/functions/api/share?type=candidate&id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/vagas-adamantina"
+  to = "/?cidade=Adamantina"
+  status = 200
+
+[[redirects]]
+  from = "/empregos-adamantina"
+  to = "/?cidade=Adamantina"
+  status = 200
+
+[[redirects]]
+  from = "/vagas-lucelia"
+  to = "/?cidade=Lucélia"
+  status = 200
+
+[[redirects]]
+  from = "/vagas-osvaldo-cruz"
+  to = "/?cidade=Osvaldo Cruz"
+  status = 200
+
+[[redirects]]
+  from = "/vagas-dracena"
+  to = "/?cidade=Dracena"
+  status = 200
+
+[[redirects]]
+  from = "/vagas-tupa"
+  to = "/?cidade=Tupã"
+  status = 200
+
+[[redirects]]
+  from = "/candidatos"
+  to = "/?aba=candidatos"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
