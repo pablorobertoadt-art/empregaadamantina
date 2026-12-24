@@ -24,11 +24,11 @@ const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_
 const IS_VERCEL = !!process.env.VERCEL;
 const LOCAL_FILE = path.join(__dirname, '..', 'data', 'db.json');
 
-function emptyDb() { return { jobs: [], candidates: [], reports: [] }; }
+function emptyDb() { return { jobs: [], candidates: [], reports: [], testimonials: [] }; }
 // Normaliza bancos antigos (sem reports/_rate) sem perder dados.
 function normalize(db) {
   db = db && typeof db === 'object' ? db : {};
-  return { jobs: db.jobs || [], candidates: db.candidates || [], reports: db.reports || [], _rate: db._rate || {} };
+  return { jobs: db.jobs || [], candidates: db.candidates || [], reports: db.reports || [], testimonials: db.testimonials || [], _rate: db._rate || {} };
 }
 
 async function redis(command) {
@@ -99,6 +99,9 @@ function publicJob(j) {
 function publicCandidate(c) {
   const { codeHash, ...rest } = c; return rest;
 }
+function publicTestimonial(t) {
+  const { codeHash, ...rest } = t; return rest;
+}
 
 function send(res, status, obj) {
   res.statusCode = status;
@@ -167,4 +170,4 @@ function resolveReportsFor(data, type, id) {
   });
 }
 
-module.exports = { load, save, id, managementCode, hashCode, clean, whatsapp, validWhatsapp, publicJob, publicCandidate, send, readBody, handleError, checkOrigin, codeMatches, rateLimit, tooFast, resolveReportsFor };
+module.exports = { load, save, id, managementCode, hashCode, clean, whatsapp, validWhatsapp, publicJob, publicCandidate, publicTestimonial, send, readBody, handleError, checkOrigin, codeMatches, rateLimit, tooFast, resolveReportsFor };

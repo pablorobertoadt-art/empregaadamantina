@@ -128,6 +128,33 @@ function injectJobSchema(items) {
   document.head.appendChild(s);
 }
 
+// ---------- Depoimentos ----------
+function testimonialCard(t) {
+  const who = t.type === 'empresa' ? '🏢 Empresa' : '🧑‍💼 Trabalhador(a)';
+  return `<article class="card testimonial-card">
+    <p class="quote">“${esc(t.text)}”</p>
+    <p class="who">${esc(t.name)}</p>
+    <p class="meta">${who} · 📍 ${esc(t.city)} · ${dateFmt(t.approvedAt || t.createdAt)}</p>
+    <div class="card-actions">
+      <button class="btn btn-danger btn-small" data-remove="testimonial:${t.id}" type="button">Remover</button>
+      <button class="btn btn-report btn-small" data-report="testimonial:${t.id}" type="button" aria-label="Denunciar este depoimento">🚩 Denunciar</button>
+    </div></article>`;
+}
+async function loadTestimonials() {
+  const box = $('#testimonials-list');
+  if (!box) return;
+  try {
+    const res = await fetch('/api/testimonials');
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Erro ao carregar');
+    const items = data.testimonials || [];
+    box.innerHTML = items.length ? items.map(testimonialCard).join('')
+      : `<div class="empty-box"><p>🌱 <strong>Seja o primeiro a contar!</strong></p><p>Conseguiu emprego ou contratou pelo EmpregaAdamantina? Deixe seu depoimento aqui embaixo e ajude mais gente da região a confiar e cadastrar.</p></div>`;
+  } catch (e) {
+    box.innerHTML = `<div class="empty-box"><p>⚠️ Não consegui carregar os depoimentos agora.</p><button class="btn btn-green btn-small" data-retry-testimonials type="button">🔄 Tentar de novo</button></div>`;
+  }
+}
+
 async function loadAll() {
   try {
     const [rj, rc, rs] = await Promise.all([fetch('/api/jobs'), fetch('/api/candidates'), fetch('/api/stats')]);
@@ -200,7 +227,7 @@ async function removeWithCode(type, id) {
   const res = await fetch('/api/remove', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type, id, code }) });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) { alert('⚠️ ' + (data.error || 'Não foi possível remover.')); return; }
-  alert('✅ Anúncio removido. Obrigado por usar o EmpregaAdamantina!');
+  alert('✅ Removido. Obrigado por usar o EmpregaAdamantina!'); loadTestimonials();
   loadAll();
 }
 
@@ -219,7 +246,11 @@ async function adminLoad() {
   const res = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: adminPassword }) });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || 'Erro');
-  const sum = data.summary || { totals: { jobs: data.jobs.length, candidates: data.candidates.length, total: data.jobs.length + data.candidates.length, reportsPending: 0 }, byCity: [], byArea: [], recent: [], reports: [] };
+  const sum = data.summary || { totals: { jobs: data.jobs.length, candidates: data.candidates.length, total: data.jobs.length + data.candidates.length, reportsPending: 0, testimonialsPending: 0, testimonialsPublished: 0 }, byCity: [], byArea: [], recent: [], reports: [] };
+  const testimonials = data.testimonials || [];
+  const pendingTestimonials = testimonials.filter((t) => t.status === 'pendente');
+  const publishedTestimonials = testimonials.filter((t) => t.status === 'publicado');
+  const testimonialAdmin = (t, pending) => `<div class="admin-testimonial"><p>“${esc(t.text)}”</p><p class="meta"><strong>${esc(t.name)}</strong> · ${t.type === 'empresa' ? '🏢 Empresa' : '🧑‍💼 Trabalhador(a)'} · 📍 ${esc(t.city)} · ${dateFmt(t.createdAt)}</p><div class="card-actions">${pending ? `<button class="btn btn-green btn-small" data-admin-approve-testimonial="${t.id}" type="button">✅ Aprovar e publicar</button>` : ''}<button class="btn btn-danger btn-small" data-admin-delete="testimonial:${t.id}" type="button">Excluir depoimento</button></div></div>`;
   const row = (type, label, id) => `<p>${esc(label)} <button class="btn btn-danger btn-small" data-admin-delete="${type}:${id}" type="button">Excluir</button></p>`;
   const table = (title, rows) => `<h3>${title}</h3>` + (rows.length
     ? `<table class="admin-table"><thead><tr><th>Nome</th><th class="num">Vagas</th><th class="num">Currículos</th><th class="num">Total</th></tr></thead><tbody>${
@@ -240,13 +271,19 @@ async function adminLoad() {
       ? `<ul class="admin-recent">${sum.recent.map((r) => `<li>${r.type === 'job' ? '💼' : '🧑‍💼'} ${esc(r.label)} · 📍 ${esc(r.city)} · ${esc(r.area)} · ${dateFmt(r.createdAt)}</li>`).join('')}</ul>`
       : '<p>Ainda sem cadastros.</p>') +
     '<h3>🚩 Denúncias pendentes</h3>' + (sum.reports.length
-      ? sum.reports.map((r) => `<div class="admin-report"><p><strong>${r.type === 'job' ? '💼 Vaga' : '🧑‍💼 Candidato'}:</strong> ${esc(r.label)}</p>
+      ? sum.reports.map((r) => `<div class="admin-report"><p><strong>${r.type === 'job' ? '💼 Vaga' : r.type === 'testimonial' ? '💬 Depoimento' : '🧑‍💼 Candidato'}:</strong> ${esc(r.label)}</p>
           <p class="meta">${r.count} ${r.count === 1 ? 'denúncia' : 'denúncias'} · última ${dateFmt(r.lastAt)}${r.reason ? ` · motivo: “${esc(r.reason)}”` : ''}</p>
           <div class="card-actions">
             <button class="btn btn-danger btn-small" data-admin-delete="${r.type}:${r.itemId}" type="button">Excluir anúncio</button>
             <button class="btn btn-outline-dark btn-small" data-admin-resolve="${r.id}" type="button">Marcar resolvida</button>
           </div></div>`).join('')
       : '<p>✅ Nenhuma denúncia pendente.</p>') +
+    '<h3>💬 Depoimentos aguardando aprovação</h3>' + (pendingTestimonials.length
+      ? pendingTestimonials.map((t) => testimonialAdmin(t, true)).join('')
+      : '<p>✅ Nenhum depoimento aguardando aprovação.</p>') +
+    '<h3>💬 Depoimentos publicados</h3>' + (publishedTestimonials.length
+      ? publishedTestimonials.map((t) => testimonialAdmin(t, false)).join('')
+      : '<p>Nenhum depoimento publicado ainda.</p>') +
     '<h3>Vagas</h3>' + (data.jobs.map((j) => row('job', `${j.title} — ${j.company} (${j.city})`, j.id)).join('') || '<p>Nenhuma.</p>') +
     '<h3>Candidatos</h3>' + (data.candidates.map((c) => row('candidate', `${c.name} — ${c.profession || c.area} (${c.city})`, c.id)).join('') || '<p>Nenhum.</p>');
 }
@@ -298,6 +335,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (e.target.closest('[data-share-site]')) { share(SHARE_TEXTS.geral()); return; }
     if (e.target.closest('[data-retry]')) { loadAll(); return; }
+    if (e.target.closest('[data-retry-testimonials]')) { loadTestimonials(); return; }
+    const at = e.target.closest('[data-admin-approve-testimonial]');
+    if (at) {
+      await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: adminPassword, action: 'approve-testimonial', id: at.dataset.adminApproveTestimonial }) });
+      adminLoad(); loadTestimonials(); return;
+    }
     const ar = e.target.closest('[data-admin-resolve]');
     if (ar) {
       await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: adminPassword, action: 'resolve-report', reportId: ar.dataset.adminResolve }) });
@@ -308,7 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const [type, id] = ad.dataset.adminDelete.split(':');
       if (!confirm('Excluir este anúncio definitivamente?')) return;
       await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: adminPassword, action: 'delete', type, id }) });
-      adminLoad(); loadAll();
+      adminLoad(); loadAll(); loadTestimonials();
     }
   });
 
@@ -322,6 +365,27 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     submitForm(e.target, '/api/jobs', $('#msg-job'), (data, body) =>
       showSuccess('job', data.managementCode, SHARE_TEXTS.empresa(body.company)));
+  });
+  $('#form-testimonial').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button[type=submit]');
+    const msg = $('#msg-testimonial');
+    btn.disabled = true; msg.className = 'form-msg'; msg.textContent = 'Enviando...';
+    try {
+      const body = Object.fromEntries(new FormData(form).entries());
+      body._startedAt = window.__formStartedAt || 0;
+      body.consent = body.consent === 'on';
+      const res = await fetch('/api/testimonials', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Erro ao enviar.');
+      form.reset();
+      msg.textContent = `✅ Obrigado! Seu depoimento foi recebido e aparece no site depois da aprovação do responsável. Guarde seu código para remover quando quiser: ${data.managementCode}`;
+      loadTestimonials();
+    } catch (err) {
+      msg.className = 'form-msg err';
+      msg.textContent = '⚠️ ' + (err instanceof TypeError ? 'Sem conexão no momento. Confira sua internet e tente de novo.' : err.message);
+    } finally { btn.disabled = false; }
   });
   $('#form-admin').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -341,6 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }).catch(() => {});
 
   loadAll();
+  loadTestimonials();
 });
 
 function setTab(t) {

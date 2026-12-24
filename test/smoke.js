@@ -44,6 +44,7 @@ async function req(method, url, body, headers) {
     check('OG completo (imagem 1200x630, card grande)', home.text.includes('og:image') && home.text.includes('1200') && home.text.includes('summary_large_image'));
     check('selo de segurança visível', home.text.includes('Site seguro e criptografado'));
     check('botão compartilhar em destaque', home.text.includes('Compartilhar com quem precisa de emprego'));
+    check('seção de depoimentos na home (sem WhatsApp no formulário)', home.text.includes('id="depoimentos"') && home.text.includes('Deixe seu depoimento') && home.text.includes('Não pedimos WhatsApp'));
     check('cabeçalhos de segurança (CSP/nosniff)', (home.headers.get('content-security-policy') || '').includes("frame-ancestors 'none'") && home.headers.get('x-content-type-options') === 'nosniff');
 
     const og = await fetch(BASE + '/og.png');
@@ -53,7 +54,7 @@ async function req(method, url, body, headers) {
     check('rodapé linka "Quem é Pablo?"', home.text.includes('href="/sobre"') && home.text.includes('Quem é Pablo?'));
     const sobre = await req('GET', '/sobre');
     check('página /sobre 200 com mini currículo', sobre.status === 200 && sobre.text.includes('Pablo Roberto Santos da Silva') && sobre.text.includes('Professor de Matemática e Física') && sobre.text.includes('Criador do'));
-    check('/sobre tem foto e Instagram, sem telefone/CPF', sobre.text.includes('/pablo.jpg') && sobre.text.includes('instagram.com/pablo_rto') && !sobre.text.includes('99162'));
+    check('/sobre tem foto e Instagram, sem telefone/CPF', (sobre.text.includes('/pablo.jpg') || sobre.text.includes('/pablo.jpeg')) && sobre.text.includes('instagram.com/pablo_rto') && !sobre.text.includes('99162'));
     const foto = await fetch(BASE + '/pablo.jpg');
     check('pablo.jpg servida (JPEG)', foto.status === 200 && (foto.headers.get('content-type') || '').includes('image/jpeg'));
 
@@ -143,13 +144,41 @@ async function req(method, url, body, headers) {
     r = await req('POST', '/api/admin', { password: 'senha-de-teste-123', action: 'delete', type: 'candidate', id: candId });
     check('admin exclui anúncio', r.status === 200);
 
+
+    // depoimentos: vazio, sem consentimento, pendente não aparece, aprovação publica
+    r = await req('GET', '/api/testimonials');
+    check('depoimentos: lista pública começa vazia', r.status === 200 && r.json.testimonials.length === 0);
+    r = await req('POST', '/api/testimonials', { name: 'Ana Teste', city: 'Adamantina', type: 'trabalhador', text: 'Consegui emprego pela plataforma, muito obrigada!' });
+    check('depoimento sem consentimento é recusado', r.status === 400);
+    r = await req('POST', '/api/testimonials', { name: 'Ana Teste', city: 'Adamantina', type: 'trabalhador', text: 'Consegui emprego pela plataforma <script>alert(1)</script> muito obrigada!', consent: true });
+    check('depoimento criado pendente + código, XSS removido', r.status === 201 && r.json.status === 'pendente' && /^EA-/.test(r.json.managementCode) && !r.json.testimonial.text.includes('<script>') && !JSON.stringify(r.json.testimonial).includes('codeHash'));
+    const testiId = r.json.testimonial.id, testiCode = r.json.managementCode;
+    r = await req('GET', '/api/testimonials');
+    check('depoimento pendente NÃO aparece publicamente', r.json.testimonials.length === 0);
+    r = await req('POST', '/api/testimonials', { name: 'Loja Teste', city: 'Lucélia', type: 'empresa', text: 'Contratamos pelo site, processo rápido e direto.', consent: true }, { Origin: 'https://site-malicioso.example' });
+    check('depoimento de origem estranha bloqueado (CSRF)', r.status === 403);
+    r = await req('POST', '/api/admin', { password: 'senha-de-teste-123' });
+    check('admin lista depoimento pendente', r.status === 200 && r.json.testimonials.length === 1 && r.json.summary.totals.testimonialsPending === 1);
+    r = await req('POST', '/api/admin', { password: 'senha-de-teste-123', action: 'approve-testimonial', id: testiId });
+    check('admin aprova depoimento', r.status === 200);
+    r = await req('GET', '/api/testimonials');
+    check('depoimento aprovado aparece publicamente', r.json.testimonials.length === 1 && r.json.testimonials[0].name === 'Ana Teste' && r.json.testimonials[0].status === 'publicado');
+    r = await req('POST', '/api/report', { type: 'testimonial', id: testiId, reason: 'Teste de denúncia' });
+    check('denúncia de depoimento 201', r.status === 201);
+    r = await req('POST', '/api/remove', { type: 'testimonial', id: testiId, code: 'EA-XXXXXX' });
+    check('remoção de depoimento com código errado recusada', r.status === 404);
+    r = await req('POST', '/api/remove', { type: 'testimonial', id: testiId, code: testiCode });
+    check('autor remove o próprio depoimento com código', r.status === 200);
+    r = await req('GET', '/api/testimonials');
+    check('depoimento removido some da lista pública', r.json.testimonials.length === 0);
+
     // sitemap/robots
     r = await req('GET', '/sitemap.xml'); check('sitemap.xml', r.status === 200 && r.text.includes('vagas-adamantina'));
     r = await req('GET', '/robots.txt'); check('robots.txt', r.status === 200 && r.text.includes('Sitemap:'));
 
     // código guardado só como hash no banco
     const dbRaw = fs.readFileSync(DB, 'utf8');
-    check('código em texto puro NÃO está no banco', !dbRaw.includes(candCode) && !dbRaw.includes(jobCode));
+    check('código em texto puro NÃO está no banco', !dbRaw.includes(candCode) && !dbRaw.includes(jobCode) && !dbRaw.includes(testiCode));
   } finally {
     server.kill();
     if (fs.existsSync(DB)) fs.unlinkSync(DB);

@@ -135,6 +135,25 @@
     </div>
   </section>
 
+
+  <section id="depoimentos" class="panel testimonials-panel" aria-label="Depoimentos">
+    <h2>💬 Depoimentos</h2>
+    <p>Quem conseguiu emprego ou contratou pelo EmpregaAdamantina conta aqui como foi. Depoimento de verdade, de gente da nossa região. 💪</p>
+    <div id="testimonials-list" class="cards" aria-live="polite"><p class="empty">Carregando depoimentos...</p></div>
+    <h3>Deixe seu depoimento</h3>
+    <p>Conseguiu trabalho ou contratou alguém por aqui? Conte em poucas palavras. Não pedimos WhatsApp nem documento: só seu nome, cidade e o texto. Para evitar spam e abuso, o depoimento passa pela aprovação do responsável antes de aparecer no site.</p>
+    <form id="form-testimonial">
+      <label>Seu nome ou nome da empresa* <input name="name" required maxlength="80" placeholder="Ex.: Maria Silva ou Loja Central" autocomplete="name"></label>
+      <label>Você é* <select name="type" required><option value="">Selecione</option><option value="trabalhador">Trabalhador(a)</option><option value="empresa">Empresa</option></select></label>
+      <label>Cidade* <select name="city" required class="city-select"></select></label>
+      <label>Seu depoimento* <textarea name="text" required maxlength="400" rows="3" placeholder="Ex.: Cadastrei meu currículo e em poucos dias uma empresa da cidade me chamou no WhatsApp."></textarea><small class="hint">Texto curto, até 400 letras. Não coloque telefone, CPF ou dados pessoais no texto.</small></label>
+      <label class="consent"><input type="checkbox" name="consent" required> Autorizo a exibição pública do meu nome, cidade, tipo (trabalhador/empresa) e do texto do depoimento no site, depois da aprovação do responsável. Sei que posso pedir a remoção com o código que vou receber.</label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-green btn-block" type="submit">Enviar depoimento</button>
+      <p class="form-msg" id="msg-testimonial" role="status"></p>
+    </form>
+  </section>
+
   <section class="seo-text">
     <h2>Empregos em Adamantina e região</h2>
     <p>O EmpregaAdamantina reúne <strong>vagas de emprego em Adamantina SP</strong> e nas cidades vizinhas de <strong>Lucélia, Osvaldo Cruz, Dracena e Tupã</strong>. Quem procura trabalho cadastra o currículo gratuitamente; quem contrata publica a vaga sem custo. O contato entre empresa e candidato é direto, pelo WhatsApp.</p>
@@ -174,7 +193,7 @@
     <p><a href="#privacidade" class="footer-link">🔒 Privacidade e termos de uso (LGPD)</a></p>
     <details id="privacidade">
       <summary>Termos de uso e privacidade (resumo LGPD)</summary>
-      <p><strong>O que coletamos:</strong> só o necessário para o contato — nome ou empresa, área, cidade, descrição/experiência e WhatsApp. <strong>Nunca pedimos CPF, RG, senha de trabalhador/empresa nem dados bancários.</strong></p>
+      <p><strong>O que coletamos:</strong> só o necessário para o contato — nome ou empresa, área, cidade, descrição/experiência e WhatsApp; nos depoimentos, nome, cidade, tipo e texto, sem WhatsApp. <strong>Nunca pedimos CPF, RG, senha de trabalhador/empresa nem dados bancários.</strong></p>
       <p><strong>Finalidade e exposição:</strong> ao marcar a autorização no formulário, você concorda que essas informações, <strong>incluindo seu WhatsApp</strong>, fiquem visíveis publicamente no site para que empresas e trabalhadores entrem em contato. Qualquer pessoa com acesso ao site poderá ver o número; cadastre um número que você aceita divulgar.</p>
       <p><strong>Responsável pelo site:</strong> Pablo Roberto Santos da Silva<span id="legal-terms"></span> · Instagram <a href="https://instagram.com/pablo_rto" target="_blank" rel="noopener">@pablo_rto</a>.</p>
       <p><strong>Remoção (LGPD):</strong> você pode remover seu anúncio a qualquer momento com o código de gerenciamento recebido no cadastro; removido, os dados saem da plataforma. Perdeu o código ou quer exercer outro direito sobre seus dados? Fale com o responsável <span id="contact"></span>.</p>

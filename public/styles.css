@@ -131,3 +131,11 @@ body{padding-bottom:84px} /* espaço para o botão flutuante de ajuda não cobri
 .admin-recent li{margin:6px 0}
 .admin-report{background:#fff7e0;border:1.5px solid #ecd28a;border-radius:12px;padding:12px;margin:8px 0}
 .admin-report .card-actions{margin-top:8px}
+
+/* Depoimentos */
+.testimonials-panel{border:3px solid #cfe3d4}
+.testimonial-card{border-left:6px solid var(--yellow)}
+.testimonial-card .quote{font-size:1.02rem;margin:6px 0;white-space:pre-line}
+.testimonial-card .who{color:var(--green2);font-weight:800;margin:8px 0 0}
+.admin-testimonial{background:#f7fbf7;border:1.5px solid #cfe3d4;border-radius:12px;padding:12px;margin:8px 0}
+.admin-testimonial .card-actions{margin-top:8px}

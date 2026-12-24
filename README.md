@@ -112,6 +112,33 @@ Limite honesto: é um painel de respostas prontas, não um robô de conversa
 livre nem atendimento humano 24h. Dúvida fora da lista cai no WhatsApp/
 Instagram do dono.
 
+## Depoimentos
+
+Seção **💬 Depoimentos** na página inicial: quem conseguiu emprego ou
+contratou pelo EmpregaAdamantina conta como foi (nome, cidade, tipo
+trabalhador/empresa, texto curto de até 400 letras e data). O formulário
+**não pede WhatsApp**, CPF, RG nem senha — só nome, cidade, tipo, texto e
+consentimento explícito de exibição pública. Nenhum depoimento é inventado:
+sem depoimentos publicados, a seção mostra o convite "Seja o primeiro a
+contar!".
+
+**Aprovação (caminho escolhido por segurança):** depoimento novo entra como
+**pendente** e **não aparece** no site até o dono aprovar. Para aprovar ou
+excluir: abra o site → role até **Área do administrador** → digite a senha
+do dono → em **"Depoimentos aguardando aprovação"**, toque em
+**✅ Aprovar e publicar** ou **Excluir depoimento**. Depoimentos já
+publicados ficam em **"Depoimentos publicados"**, também com botão de
+excluir. Quem escreveu recebe um código de gerenciamento (guardado só como
+hash) e pode remover o próprio depoimento pelo botão "Remover" do card;
+qualquer pessoa pode **🚩 Denunciar** um depoimento publicado, e a denúncia
+aparece na área do administrador. Anti-spam igual aos outros formulários:
+rate limit (5/h por IP hasheado), honeypot, tempo mínimo de preenchimento,
+checagem de origem, validação/sanitização no servidor e escape de HTML.
+
+Backend: `api/testimonials.js` (`GET` lista só os publicados; `POST` cria
+pendente), registrado no adaptador Netlify (`netlify/functions/emprega-api.js`);
+o redirect `/api/*` do `netlify.toml` já cobre a rota nova.
+
 ## Denúncias de anúncio falso
 
 Cada vaga/candidato tem botão **🚩 Denunciar**. A denúncia (`api/report.js`)

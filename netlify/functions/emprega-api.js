@@ -10,6 +10,7 @@ const handlers = {
   report: require('../../api/report'),
   admin: require('../../api/admin'),
   share: require('../../api/share'),
+  testimonials: require('../../api/testimonials'),
 };
 
 exports.handler = async (event) => {

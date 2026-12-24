@@ -13,14 +13,14 @@ module.exports = async (req, res) => {
     }
     const b = await db.readBody(req);
     if (b.website) return db.send(res, 200, { ok: true }); // honeypot anti-spam
-    const type = b.type === 'candidate' ? 'candidate' : b.type === 'job' ? 'job' : '';
+    const type = ['candidate', 'job', 'testimonial'].includes(b.type) ? b.type : '';
     const itemId = db.clean(b.id, 40);
     const reason = db.clean(b.reason, 200);
     if (!type || !itemId) return db.send(res, 400, { error: 'Denúncia inválida.' });
 
     const data = await db.load();
     data.reports = data.reports || [];
-    const list = type === 'candidate' ? data.candidates : data.jobs;
+    const list = type === 'candidate' ? data.candidates : type === 'testimonial' ? (data.testimonials || []).filter((t) => t.status === 'publicado') : data.jobs;
     if (!list.some((item) => item.id === itemId)) {
       return db.send(res, 404, { error: 'Este anúncio não existe mais.' });
     }

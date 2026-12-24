@@ -37,9 +37,10 @@ function buildSummary(data) {
     ...data.candidates.map((c) => ({ type: 'candidate', id: c.id, label: `${c.name} — ${c.profession || c.area}`, city: c.city, area: c.area, createdAt: c.createdAt })),
   ].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 10);
   const labelOf = (r) => {
-    const list = r.type === 'candidate' ? data.candidates : data.jobs;
+    const list = r.type === 'candidate' ? data.candidates : r.type === 'testimonial' ? (data.testimonials || []) : data.jobs;
     const item = list.find((i) => i.id === r.itemId);
     if (!item) return '(anúncio já removido)';
+    if (r.type === 'testimonial') return `Depoimento de ${item.name} (${item.city})`;
     return r.type === 'candidate'
       ? `${item.name} — ${item.profession || item.area} (${item.city})`
       : `${item.title} — ${item.company} (${item.city})`;
@@ -57,6 +58,8 @@ function buildSummary(data) {
       candidates: data.candidates.length,
       total: data.jobs.length + data.candidates.length,
       reportsPending: reports.length,
+      testimonialsPending: (data.testimonials || []).filter((t) => t.status === 'pendente').length,
+      testimonialsPublished: (data.testimonials || []).filter((t) => t.status === 'publicado').length,
     },
     byCity: byKey('city'),
     byArea: byKey('area'),
@@ -74,12 +77,21 @@ module.exports = async (req, res) => {
     const b = await db.readBody(req);
     if (!passwordOk(b.password)) return db.send(res, 401, { error: 'Senha incorreta.' });
     const data = await db.load();
+    if (b.action === 'approve-testimonial') {
+      const t = (data.testimonials || []).find((item) => item.id === b.id && item.status === 'pendente');
+      if (!t) return db.send(res, 404, { error: 'Depoimento pendente não encontrado.' });
+      t.status = 'publicado';
+      t.approvedAt = new Date().toISOString();
+      await db.save(data);
+      return db.send(res, 200, { ok: true });
+    }
     if (b.action === 'delete') {
-      const type = b.type === 'candidate' ? 'candidates' : 'jobs';
+      const type = b.type === 'candidate' ? 'candidates' : b.type === 'testimonial' ? 'testimonials' : 'jobs';
+      data[type] = data[type] || [];
       const before = data[type].length;
       data[type] = data[type].filter((item) => item.id !== b.id);
       if (data[type].length === before) return db.send(res, 404, { error: 'Anúncio não encontrado.' });
-      db.resolveReportsFor(data, b.type === 'candidate' ? 'candidate' : 'job', b.id);
+      db.resolveReportsFor(data, b.type === 'candidate' ? 'candidate' : b.type === 'testimonial' ? 'testimonial' : 'job', b.id);
       await db.save(data);
       return db.send(res, 200, { ok: true });
     }
@@ -94,6 +106,7 @@ module.exports = async (req, res) => {
     return db.send(res, 200, {
       jobs: data.jobs.map(db.publicJob),
       candidates: data.candidates.map(db.publicCandidate),
+      testimonials: (data.testimonials || []).map(db.publicTestimonial),
       summary: buildSummary(data),
     });
   } catch (err) { return db.handleError(res, err); }
